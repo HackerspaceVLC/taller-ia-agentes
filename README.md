@@ -47,11 +47,16 @@ API REST completa con todas las herramientas de calidad integradas.
 
 ---
 
-## 🚀 Proyecto de Ejemplo: API de Tareas
+## 🚀 Proyecto de Ejemplo: Full Stack Todo App
 
-API REST con FastAPI que demuestra un flujo completo de desarrollo con IA + herramientas de calidad.
+Aplicación full-stack completa que demuestra un flujo de desarrollo con IA + herramientas de calidad.
 
-### Características
+### Arquitectura
+
+**Backend**: FastAPI + SQLite + Python 3.11+
+**Frontend**: React + TypeScript + Vite
+
+### Características Backend
 
 - ✅ **CRUD completo** de tareas (Create, Read, Update, Delete)
 - ✅ **FastAPI** con documentación OpenAPI automática
@@ -65,6 +70,16 @@ API REST con FastAPI que demuestra un flujo completo de desarrollo con IA + herr
 - ✅ **Pre-commit hooks** para calidad antes de commit
 - ✅ **GitHub Actions** CI/CD
 - ✅ **Dependabot** para actualizaciones automáticas
+- ✅ **CORS** configurado para desarrollo
+
+### Características Frontend
+
+- ✅ **React TypeScript** con type safety completa
+- ✅ **Vite** como build tool
+- ✅ **Diseño Hackerspace Valencia** (colores #A6CE39, #FF9933)
+- ✅ **Interfaz CRUD** completa y responsive
+- ✅ **Estados loading/error** bien manejados
+- ✅ **Proxy configurado** para desarrollo
 
 ---
 
@@ -98,7 +113,29 @@ pre-commit install
 
 ## 🏃 Uso
 
-### Iniciar el servidor
+### Opción 1: Full Stack (Backend + Frontend)
+
+**Terminal 1 - Backend:**
+```bash
+# Desde la raíz del proyecto
+uvicorn app.main:app --reload
+```
+La API estará en: `http://localhost:8000`
+
+**Terminal 2 - Frontend:**
+```bash
+# Ir a la carpeta frontend
+cd frontend
+
+# Instalar dependencias (solo primera vez)
+npm install
+
+# Iniciar dev server
+npm run dev
+```
+El frontend estará en: `http://localhost:5173`
+
+### Opción 2: Solo Backend (API)
 
 ```bash
 uvicorn app.main:app --reload
@@ -207,12 +244,23 @@ Ver: `.github/workflows/ci.yml`
 ```
 taller-ia-agentes-hackerspace/
 │
-├── app/
+├── app/                      # Backend (FastAPI)
 │   ├── __init__.py
-│   ├── main.py              # FastAPI app
+│   ├── main.py              # FastAPI app con CORS
 │   ├── models.py            # Modelos Pydantic
 │   ├── database.py          # Configuración DB
 │   └── crud.py              # Operaciones CRUD
+│
+├── frontend/                 # Frontend (React TypeScript)
+│   ├── src/
+│   │   ├── App.tsx          # Componente principal
+│   │   ├── App.css          # Estilos Hackerspace
+│   │   └── types/
+│   │       └── task.ts      # Tipos TypeScript
+│   ├── public/              # Assets estáticos
+│   ├── package.json         # Deps npm
+│   ├── tsconfig.json        # Config TypeScript
+│   └── vite.config.ts       # Config Vite + proxy
 │
 ├── tests/
 │   ├── __init__.py
@@ -231,7 +279,7 @@ taller-ia-agentes-hackerspace/
 │
 ├── .pre-commit-config.yaml  # Pre-commit hooks
 ├── pyproject.toml           # Configuración herramientas
-├── requirements.txt         # Dependencias
+├── requirements.txt         # Dependencias Python
 ├── GUION-TALLER.md         # Guion completo 2h
 └── README.md                # Este archivo
 ```

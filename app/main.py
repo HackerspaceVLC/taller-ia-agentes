@@ -1,6 +1,7 @@
 """API REST de Tareas con FastAPI - Proyecto ejemplo Taller IA y Agentes."""
 
 from fastapi import FastAPI, HTTPException, status
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app import __version__
@@ -20,6 +21,20 @@ app = FastAPI(
         "name": "Ignacio L. D.",
         "url": "https://ignacio.tech",
     },
+)
+
+# Configurar CORS para permitir requests desde el frontend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",  # Vite dev server
+        "http://localhost:3000",  # Alternative dev server
+        "http://127.0.0.1:5173",
+        "http://127.0.0.1:3000",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
